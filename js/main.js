@@ -9,8 +9,10 @@ import { initReveal } from "./reveal.js";
 import { initTerminal } from "./terminal.js";
 import { initTilt } from "./tilt.js";
 import { initPortrait } from "./portrait.js";
+import { initNav } from "./nav.js";
 
 render();
+initNav();
 initField();
 initCursor();
 initMagnetic();
