@@ -34,11 +34,9 @@
       if (sessionStorage.getItem("ovi-visited") || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
         document.documentElement.classList.add("no-preload");
     } catch (e) {}
-    // Apply the saved (or system) theme before paint to avoid a flash.
+    // Apply a saved theme before paint to avoid a flash (dark is the default).
     try {
-      var t = localStorage.getItem("ovi-theme");
-      if (!t && window.matchMedia("(prefers-color-scheme: light)").matches) t = "light";
-      if (t === "light") document.documentElement.dataset.theme = "light";
+      if (localStorage.getItem("ovi-theme") === "light") document.documentElement.dataset.theme = "light";
     } catch (e) {}
     setTimeout(function () {
       var r = document.documentElement;

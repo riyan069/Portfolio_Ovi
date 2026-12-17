@@ -50,11 +50,4 @@ export function initTheme() {
   btn.addEventListener("click", () => toggleTheme(btn));
   document.addEventListener("themechange", label);
   actions.prepend(btn);
-
-  // Follow the system setting until the visitor picks a theme.
-  window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", (e) => {
-    let saved = null;
-    try { saved = localStorage.getItem(KEY); } catch {}
-    if (!saved) { document.documentElement.dataset.theme = e.matches ? "light" : "dark"; document.dispatchEvent(new CustomEvent("themechange")); label(); }
-  });
 }
