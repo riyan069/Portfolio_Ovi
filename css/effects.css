@@ -145,3 +145,32 @@ main, .footer { position: relative; }
 [data-spotlight-group]:hover [data-spotlight]::before,
 [data-spotlight-group]:hover [data-spotlight]::after { opacity: 1; }
 [data-spotlight] > * { position: relative; z-index: 1; }
+
+/* Portrait lens ---------------------------------------------------------- */
+.portrait__media {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.08);
+  will-change: transform;
+}
+.portrait__media picture,
+.portrait__color,
+.portrait__color picture { position: absolute; inset: 0; }
+.portrait__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+
+.has-lens .portrait__img--base {
+  filter: grayscale(1) contrast(1.08) brightness(0.9);
+  transition: filter 0.8s var(--ease-out);
+}
+.portrait__color {
+  -webkit-mask-image: radial-gradient(circle var(--lr, 0px) at var(--lx, 50%) var(--ly, 30%), #000 55%, transparent 100%);
+  mask-image: radial-gradient(circle var(--lr, 0px) at var(--lx, 50%) var(--ly, 30%), #000 55%, transparent 100%);
+}
+.has-lens .portrait__frame:hover .portrait__img--base { filter: grayscale(1) contrast(1.1) brightness(0.78); }
+
+.portrait__frame .portrait__shade,
+.portrait__frame .portrait__caption { z-index: 2; }
+.portrait__frame .project__glare { z-index: 3; }
+.portrait:hover .portrait__badge svg { animation-duration: 6s; }
+.portrait__badge { transition: transform 0.7s var(--ease-spring); }
+.portrait:hover .portrait__badge { transform: scale(1.06) rotate(-8deg); }
