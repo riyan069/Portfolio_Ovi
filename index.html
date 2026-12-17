@@ -25,6 +25,15 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/effects.css">
 
+  <script>
+    // Mark JS as available before first paint; if the modules fail to start,
+    // show everything after a few seconds instead of leaving it hidden.
+    document.documentElement.classList.add("js");
+    setTimeout(function () {
+      var r = document.documentElement;
+      if (!r.classList.contains("is-ready")) r.classList.add("is-ready", "fx-fallback");
+    }, 4000);
+  </script>
   <script type="module" src="js/main.js"></script>
 </head>
 <body>

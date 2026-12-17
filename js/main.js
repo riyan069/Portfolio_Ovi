@@ -5,6 +5,7 @@ import { initCursor } from "./cursor.js";
 import { initMagnetic } from "./magnetic.js";
 import { initName } from "./name.js";
 import { initRoles } from "./scramble.js";
+import { initReveal } from "./reveal.js";
 
 render();
 initField();
@@ -14,3 +15,4 @@ initName();
 initRoles();
 
 document.documentElement.classList.add("is-ready");
+initReveal();
