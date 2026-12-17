@@ -41,6 +41,9 @@ export function initCursor() {
     const labelled = e.target.closest?.("[data-cursor]");
     el.classList.toggle("is-hover", Boolean(target));
     el.classList.toggle("is-text", Boolean(e.target.closest?.("input, textarea")));
+    // Over the portrait the ring turns into a thin outline so the colour lens
+    // underneath stays visible.
+    el.classList.toggle("is-lens", Boolean(e.target.closest?.("[data-cursor-lens]")));
     if (labelled) {
       label.textContent = labelled.dataset.cursor;
       el.classList.add("is-label");

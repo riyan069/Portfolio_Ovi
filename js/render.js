@@ -100,8 +100,8 @@ function renderProjects() {
       const code = safeUrl(pr.code);
       const main = live || code;
       const links = [
-        live && `<a class="link" href="${esc(live)}" target="_blank" rel="noopener" data-cursor="Open">Live ${icons.arrow}</a>`,
-        code && `<a class="link" href="${esc(code)}" target="_blank" rel="noopener" data-cursor="Code">Code ${icons.arrow}</a>`,
+        live && `<a class="link" href="${esc(live)}" target="_blank" rel="noopener">Live ${icons.arrow}</a>`,
+        code && `<a class="link" href="${esc(code)}" target="_blank" rel="noopener">Code ${icons.arrow}</a>`,
       ]
         .filter(Boolean)
         .join("");
@@ -190,7 +190,7 @@ function renderContact() {
         <span class="contact__big-line">something <em>great.</em></span>
       </a>
       <div class="contact__actions" data-reveal>
-        <button class="btn btn--primary" type="button" data-copy-email data-magnetic data-cursor="Copy">
+        <button class="btn btn--primary" type="button" data-copy-email data-magnetic>
           <span class="btn__label">Copy email</span>
           <span class="btn__icon">${icons.copy}</span>
         </button>
