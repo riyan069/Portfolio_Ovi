@@ -72,13 +72,26 @@ export function initField() {
       d.glow += (target - d.glow) * 0.12;
 
       const wave = still ? 0 : (Math.sin(t + d.bx * 0.012 + d.by * 0.009) + 1) * 0.03;
-      const a = 0.09 + wave + d.glow * 0.75;
-      const r = 0.9 + d.glow * 1.5;
-      ctx.fillStyle = d.glow > 0.04 ? `rgba(${hotRGB},${a})` : `rgba(${dotRGB},${a})`;
+      d.a = 0.09 + wave + d.glow * 0.75;
+    }
+
+    // Resting dots are tiny, so draw them as squares in one colour (cheap);
+    // only the few dots near the pointer get round, accent-coloured shapes.
+    ctx.fillStyle = `rgb(${dotRGB})`;
+    for (const d of dots) {
+      if (d.glow > 0.04) continue;
+      ctx.globalAlpha = d.a;
+      ctx.fillRect(d.x - 0.9, d.y - 0.9, 1.8, 1.8);
+    }
+    ctx.fillStyle = `rgb(${hotRGB})`;
+    for (const d of dots) {
+      if (d.glow <= 0.04) continue;
+      ctx.globalAlpha = Math.min(1, d.a);
       ctx.beginPath();
-      ctx.arc(d.x, d.y, r, 0, Math.PI * 2);
+      ctx.arc(d.x, d.y, 0.9 + d.glow * 1.5, 0, Math.PI * 2);
       ctx.fill();
     }
+    ctx.globalAlpha = 1;
   }
 
   function loop() {
