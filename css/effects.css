@@ -387,3 +387,20 @@ main, .footer { position: relative; }
 .preloader.is-done .preloader__inner { opacity: 0; transform: translateY(-40px); }
 .fx-fallback .preloader { display: none !important; }
 @keyframes mark-in { from { transform: scale(0.4) rotate(-20deg); opacity: 0; } }
+
+/* Reduced motion --------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+  }
+  .marquee__track { animation: none !important; }
+  .marquee { overflow-x: auto; }
+  .portrait__badge svg { animation: none !important; }
+  .js [data-reveal], .js .split-inner { opacity: 1; translate: none; }
+  .js .section__line { transform: none; }
+  .js .section__num { opacity: 1; }
+}
