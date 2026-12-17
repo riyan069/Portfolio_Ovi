@@ -114,3 +114,6 @@ main, .footer { position: relative; }
 .fx-fallback .split-inner { opacity: 1 !important; translate: none !important; }
 .fx-fallback .section__line { transform: none !important; }
 .fx-fallback .section__num { opacity: 1 !important; }
+
+/* Terminal caret */
+.caret--sm { width: 0.6em; height: 1.1em; vertical-align: -0.2em; }
