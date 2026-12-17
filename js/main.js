@@ -3,10 +3,12 @@ import { render } from "./render.js";
 import { initField } from "./field.js";
 import { initCursor } from "./cursor.js";
 import { initMagnetic } from "./magnetic.js";
+import { initName } from "./name.js";
 
 render();
 initField();
 initCursor();
 initMagnetic();
+initName();
 
 document.documentElement.classList.add("is-ready");
