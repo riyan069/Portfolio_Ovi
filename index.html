@@ -29,6 +29,12 @@
     // Mark JS as available before first paint; if the modules fail to start,
     // show everything after a few seconds instead of leaving it hidden.
     document.documentElement.classList.add("js");
+    // Apply the saved (or system) theme before paint to avoid a flash.
+    try {
+      var t = localStorage.getItem("ovi-theme");
+      if (!t && window.matchMedia("(prefers-color-scheme: light)").matches) t = "light";
+      if (t === "light") document.documentElement.dataset.theme = "light";
+    } catch (e) {}
     setTimeout(function () {
       var r = document.documentElement;
       if (!r.classList.contains("is-ready")) r.classList.add("is-ready", "fx-fallback");

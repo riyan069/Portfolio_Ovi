@@ -247,3 +247,21 @@ main, .footer { position: relative; }
 @media (max-width: 900px) {
   .nav__menu-btn { display: grid; }
 }
+
+/* Theme toggle ----------------------------------------------------------- */
+.theme-btn { position: relative; overflow: hidden; }
+.theme-btn__icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: transform 0.6s var(--ease-spring), opacity 0.4s;
+}
+.theme-btn__sun { transform: translateY(0) rotate(0); }
+.theme-btn__moon { transform: translateY(120%) rotate(-90deg); opacity: 0; }
+[data-theme="light"] .theme-btn__sun { transform: translateY(-120%) rotate(90deg); opacity: 0; }
+[data-theme="light"] .theme-btn__moon { transform: none; opacity: 1; }
+
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.theme-switching * { transition: none !important; }
