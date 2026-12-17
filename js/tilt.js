@@ -30,11 +30,15 @@ export function initTilt() {
       target.y = (px - 0.5) * max;
       card.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
       card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+      card.style.setProperty("--px", px.toFixed(3));
+      card.style.setProperty("--py", py.toFixed(3));
       hovering = true;
       if (!raf) raf = requestAnimationFrame(step);
     });
     card.addEventListener("pointerleave", () => {
       hovering = false;
+      card.style.setProperty("--px", "0.5");
+      card.style.setProperty("--py", "0.5");
       target.x = target.y = 0;
       if (!raf) raf = requestAnimationFrame(step);
     });

@@ -109,6 +109,8 @@ function renderProjects() {
       <article class="project" data-reveal data-tilt style="--i:${i % 2};--h:${Number(pr.hue) || 82}">
         <div class="project__cover" aria-hidden="true">
           <div class="project__grid"></div>
+          <div class="project__ring project__ring--outer"></div>
+          <div class="project__ring"></div>
           <div class="project__orb"></div>
           <span class="project__index mono">${pad(i + 1)}</span>
           <span class="project__ghost">${esc(pr.title)}</span>

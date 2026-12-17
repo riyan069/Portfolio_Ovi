@@ -268,14 +268,14 @@ kbd {
   background:
     radial-gradient(120% 90% at 0% 0%, hsl(var(--h) 85% 62% / 0.35), transparent 55%),
     radial-gradient(90% 80% at 100% 100%, hsl(calc(var(--h) + 60) 80% 55% / 0.3), transparent 60%),
-    var(--bg-2);
+    #0d0f13; /* covers stay dark in both themes */
 }
 .project__grid {
   position: absolute;
   inset: -20%;
   background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
   background-size: 36px 36px;
   transform: perspective(600px) rotateX(55deg) translateY(10%);
   transform-origin: 50% 100%;
@@ -286,16 +286,39 @@ kbd {
 .project:hover .project__grid { transform: perspective(600px) rotateX(55deg) translateY(0%) scale(1.15); }
 .project__orb {
   position: absolute;
-  width: 46%; aspect-ratio: 1;
-  left: 50%; top: 52%;
+  width: 26%; aspect-ratio: 1;
+  left: 50%; top: 48%;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, hsl(var(--h) 95% 75%), hsl(var(--h) 80% 45%) 55%, hsl(calc(var(--h) + 40) 70% 22%));
-  box-shadow: 0 0 80px hsl(var(--h) 90% 55% / 0.45);
-  transform: translate(-50%, -50%) scale(0.9);
-  transition: transform 1s var(--ease-out), box-shadow 1s;
+  background: radial-gradient(circle at 34% 28%, hsl(var(--h) 95% 78%), hsl(var(--h) 80% 48%) 52%, hsl(calc(var(--h) + 40) 70% 20%));
+  box-shadow: 0 0 70px hsl(var(--h) 90% 55% / 0.45), inset -10px -14px 30px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, -50%) translate(calc((var(--px, 0.5) - 0.5) * -26px), calc((var(--py, 0.5) - 0.5) * -20px));
+  transition: box-shadow 1s, width 1s var(--ease-out);
 }
-.project:hover .project__orb { transform: translate(-50%, -58%) scale(1); box-shadow: 0 0 120px hsl(var(--h) 90% 60% / 0.6); }
-.project__index { position: absolute; top: 18px; left: 20px; font-size: 0.8rem; color: var(--text); opacity: 0.75; }
+.project:hover .project__orb { width: 29%; box-shadow: 0 0 110px hsl(var(--h) 90% 60% / 0.6), inset -10px -14px 30px rgba(0, 0, 0, 0.35); }
+.project__ring {
+  position: absolute;
+  width: 44%; aspect-ratio: 1;
+  left: 50%; top: 48%;
+  border-radius: 50%;
+  border: 1px dashed hsl(var(--h) 80% 70% / 0.35);
+  transform: translate(-50%, -50%);
+  animation: spin 40s linear infinite;
+}
+.project__ring::after {
+  content: "";
+  position: absolute;
+  top: -4px; left: 50%;
+  width: 8px; height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: hsl(var(--h) 90% 72%);
+  box-shadow: 0 0 14px hsl(var(--h) 90% 65%);
+}
+.project__ring--outer { width: 66%; border-style: solid; border-color: hsl(var(--h) 60% 70% / 0.12); animation-duration: 70s; animation-direction: reverse; }
+.project__ring--outer::after { width: 5px; height: 5px; margin-left: -2.5px; top: -3px; }
+.project:hover .project__ring { animation-duration: 12s; }
+.project:hover .project__ring--outer { animation-duration: 22s; }
+.project__index { position: absolute; top: 18px; left: 20px; font-size: 0.8rem; color: #eceef2; opacity: 0.75; }
 .project__ghost {
   position: absolute;
   left: 20px; right: 20px; bottom: 12px;
@@ -328,7 +351,7 @@ kbd {
   place-items: center;
   width: 44px; height: 44px;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--bg) 60%, transparent);
+  background: rgba(10, 11, 14, 0.55);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -452,7 +475,7 @@ kbd {
 .contact__big {
   display: block;
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, 8vw, 7rem);
+  font-size: clamp(2.4rem, 6.2vw, 5.4rem);
   font-weight: 500;
   line-height: 0.98;
   letter-spacing: -0.045em;
