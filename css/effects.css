@@ -265,3 +265,29 @@ main, .footer { position: relative; }
 ::view-transition-old(root),
 ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 .theme-switching * { transition: none !important; }
+
+/* Toast ------------------------------------------------------------------ */
+.toast {
+  position: fixed;
+  left: 50%; bottom: 28px;
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.6);
+  transform: translate(-50%, 140%);
+  opacity: 0;
+  transition: transform 0.6s var(--ease-spring), opacity 0.3s;
+  pointer-events: none;
+}
+.toast.is-on { transform: translate(-50%, 0); opacity: 1; }
+.toast__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+[data-theme="light"] .toast__dot { background: #c6f24e; }
+.btn.is-copied { animation: pop 0.5s var(--ease-spring); }
+@keyframes pop { 40% { transform: scale(1.06); } }

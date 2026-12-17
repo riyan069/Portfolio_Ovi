@@ -11,6 +11,7 @@ import { initTilt } from "./tilt.js";
 import { initPortrait } from "./portrait.js";
 import { initNav } from "./nav.js";
 import { initTheme } from "./theme.js";
+import { initContact } from "./contact.js";
 
 render();
 initTheme();
@@ -21,6 +22,7 @@ initMagnetic();
 initName();
 initRoles();
 initTerminal();
+initContact();
 initPortrait();
 initTilt();
 
