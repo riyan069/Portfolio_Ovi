@@ -12,10 +12,12 @@ import { initPortrait } from "./portrait.js";
 import { initNav } from "./nav.js";
 import { initTheme } from "./theme.js";
 import { initContact } from "./contact.js";
+import { initPalette } from "./palette.js";
 
 render();
 initTheme();
 initNav();
+initPalette();
 initField();
 initCursor();
 initMagnetic();
