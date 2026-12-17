@@ -74,3 +74,6 @@ main, .footer { position: relative; }
 [data-magnetic] .btn__label,
 [data-magnetic] .nav__logo-mark { transition: transform 0.7s var(--ease-spring); }
 [data-magnetic].is-magnetized .btn__label { transition: transform 0.18s linear; }
+
+/* Text scramble ---------------------------------------------------------- */
+.hero__role-text .glyph { color: var(--accent); opacity: 0.8; }
