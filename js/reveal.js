@@ -32,5 +32,11 @@ export function initReveal() {
     },
     { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
   );
-  targets.forEach((el) => io.observe(el));
+  targets.forEach((el) => {
+    // Anything already on screen when the page opens (like the hero's info
+    // row at the very bottom) shows straight away instead of waiting.
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight && r.bottom > 0) el.classList.add("is-in");
+    else io.observe(el);
+  });
 }
