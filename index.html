@@ -29,6 +29,11 @@
     // Mark JS as available before first paint; if the modules fail to start,
     // show everything after a few seconds instead of leaving it hidden.
     document.documentElement.classList.add("js");
+    // The intro plays once per session and never for reduced motion.
+    try {
+      if (sessionStorage.getItem("ovi-visited") || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+        document.documentElement.classList.add("no-preload");
+    } catch (e) {}
     // Apply the saved (or system) theme before paint to avoid a flash.
     try {
       var t = localStorage.getItem("ovi-theme");
@@ -38,11 +43,19 @@
     setTimeout(function () {
       var r = document.documentElement;
       if (!r.classList.contains("is-ready")) r.classList.add("is-ready", "fx-fallback");
-    }, 4000);
+    }, 6000);
   </script>
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <span class="preloader__mark">AO</span>
+      <span class="preloader__count mono" data-count>000</span>
+      <span class="preloader__bar"><span></span></span>
+    </div>
+  </div>
+
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- Navigation -->

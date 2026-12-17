@@ -13,6 +13,7 @@ import { initNav } from "./nav.js";
 import { initTheme } from "./theme.js";
 import { initContact } from "./contact.js";
 import { initPalette } from "./palette.js";
+import { runPreloader } from "./preloader.js";
 
 render();
 initTheme();
@@ -28,5 +29,8 @@ initContact();
 initPortrait();
 initTilt();
 
-document.documentElement.classList.add("is-ready");
-initReveal();
+// Start the entrance animations once the intro (if any) has lifted.
+runPreloader().finally(() => {
+  document.documentElement.classList.add("is-ready");
+  initReveal();
+});
