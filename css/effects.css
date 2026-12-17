@@ -117,3 +117,31 @@ main, .footer { position: relative; }
 
 /* Terminal caret */
 .caret--sm { width: 0.6em; height: 1.1em; vertical-align: -0.2em; }
+
+/* Tilt ------------------------------------------------------------------- */
+[data-tilt] { transform-style: preserve-3d; will-change: transform; }
+
+/* Spotlight grid: borders light up around the pointer across all cards */
+[data-spotlight]::before,
+[data-spotlight]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out);
+}
+[data-spotlight]::before {
+  padding: 1px;
+  background: radial-gradient(280px circle at var(--sx, -999px) var(--sy, -999px), var(--accent), transparent 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+[data-spotlight]::after {
+  background: radial-gradient(360px circle at var(--sx, -999px) var(--sy, -999px), var(--accent-soft), transparent 55%);
+}
+[data-spotlight-group]:hover [data-spotlight]::before,
+[data-spotlight-group]:hover [data-spotlight]::after { opacity: 1; }
+[data-spotlight] > * { position: relative; z-index: 1; }

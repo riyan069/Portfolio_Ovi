@@ -7,6 +7,7 @@ import { initName } from "./name.js";
 import { initRoles } from "./scramble.js";
 import { initReveal } from "./reveal.js";
 import { initTerminal } from "./terminal.js";
+import { initTilt } from "./tilt.js";
 
 render();
 initField();
@@ -15,6 +16,7 @@ initMagnetic();
 initName();
 initRoles();
 initTerminal();
+initTilt();
 
 document.documentElement.classList.add("is-ready");
 initReveal();
