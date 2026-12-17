@@ -40,7 +40,8 @@
     } catch (e) {}
     setTimeout(function () {
       var r = document.documentElement;
-      if (!r.classList.contains("is-ready")) r.classList.add("is-ready", "fx-fallback");
+      // Only fall back when the scripts never started (main.js sets fx-boot).
+      if (!r.classList.contains("is-ready") && !r.classList.contains("fx-boot")) r.classList.add("is-ready", "fx-fallback");
     }, 6000);
   </script>
   <script type="module" src="js/main.js"></script>

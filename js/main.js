@@ -15,22 +15,27 @@ import { initContact } from "./contact.js";
 import { initPalette } from "./palette.js";
 import { runPreloader } from "./preloader.js";
 
-render();
-initTheme();
-initNav();
-initPalette();
-initField();
-initCursor();
-initMagnetic();
-initName();
-initRoles();
-initTerminal();
-initContact();
-initPortrait();
-initTilt();
+document.documentElement.classList.add("fx-boot");
+
+// One failing effect should never take the rest of the page down with it.
+const safe = (fn) => { try { fn(); } catch (err) { console.error(err); } };
+
+safe(render);
+safe(initTheme);
+safe(initNav);
+safe(initPalette);
+safe(initField);
+safe(initCursor);
+safe(initMagnetic);
+safe(initName);
+safe(initRoles);
+safe(initTerminal);
+safe(initContact);
+safe(initPortrait);
+safe(initTilt);
 
 // Start the entrance animations once the intro (if any) has lifted.
-runPreloader().finally(() => {
+runPreloader().catch(() => {}).finally(() => {
   document.documentElement.classList.add("is-ready");
-  initReveal();
+  safe(initReveal);
 });
