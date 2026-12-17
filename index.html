@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ashraful Islam Mollik Ovi — Software Engineer</title>
+  <meta name="description" content="Portfolio of Ashraful Islam Mollik Ovi, software engineer and Computer Science &amp; Engineering student at Daffodil International University.">
+  <meta name="author" content="Ashraful Islam Mollik Ovi">
+  <meta name="theme-color" content="#0a0b0e">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ashraful Islam Mollik Ovi — Software Engineer">
+  <meta property="og:description" content="Software engineer and CSE student at Daffodil International University.">
+  <meta property="og:image" content="assets/img/ovi-portrait.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@300..700&amp;display=swap">
+  <link rel="preload" as="image" href="assets/img/ovi-portrait.webp" type="image/webp">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Navigation -->
+  <header class="nav" data-nav>
+    <div class="nav__inner container">
+      <a class="nav__logo" href="#top" aria-label="Back to top" data-magnetic="0.3">
+        <span class="nav__logo-mark" data-bind="initials">AO</span>
+        <span class="nav__logo-text" data-bind="shortName">Ovi</span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#work">Work</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+        <span class="nav__indicator" aria-hidden="true"></span>
+      </nav>
+      <div class="nav__actions"></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="hero__status" data-reveal><span class="pulse" aria-hidden="true"></span><span data-bind="status"></span></p>
+          <h1 class="hero__name" id="hero-title" data-name></h1>
+          <p class="hero__role" data-reveal>
+            <span class="hero__role-prefix" aria-hidden="true">&gt;_</span>
+            <span class="hero__role-text" data-roles></span><span class="caret" aria-hidden="true"></span>
+          </p>
+          <p class="hero__intro" data-reveal data-bind="intro"></p>
+          <div class="hero__cta" data-reveal>
+            <a class="btn btn--primary" href="#work" data-magnetic data-cursor="Explore">
+              <span class="btn__label">See my work</span>
+              <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+            </a>
+            <a class="btn btn--ghost" href="#contact" data-magnetic data-cursor="Say hi">
+              <span class="btn__label">Get in touch</span>
+            </a>
+          </div>
+        </div>
+
+        <figure class="portrait" data-portrait data-reveal>
+          <div class="portrait__frame" data-cursor="Hello">
+            <picture>
+              <source srcset="assets/img/ovi-portrait.webp" type="image/webp">
+              <img class="portrait__img" src="assets/img/ovi-portrait.jpg" width="720" height="900" alt="Portrait of Ashraful Islam Mollik Ovi" fetchpriority="high">
+            </picture>
+            <div class="portrait__shade" aria-hidden="true"></div>
+            <figcaption class="portrait__caption">
+              <span class="mono" data-bind="role"></span>
+              <span data-bind="location"></span>
+            </figcaption>
+          </div>
+          <div class="portrait__badge" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs><path id="badge-circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+              <text><textPath href="#badge-circle" data-badge-text>CSE · DAFFODIL INTERNATIONAL UNIVERSITY · </textPath></text>
+            </svg>
+            <span class="portrait__badge-core">CSE</span>
+          </div>
+        </figure>
+      </div>
+
+      <div class="hero__meta container" data-reveal>
+        <span><span class="hero__meta-label">Based in</span> <span data-bind="location"></span></span>
+        <span><span class="hero__meta-label">Local time</span> <span data-clock>--:--</span></span>
+        <a class="scroll-cue" href="#about" aria-label="Scroll to About"><span aria-hidden="true"></span>Scroll</a>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section__head">
+          <span class="section__num">01</span>
+          <h2 class="section__title" id="about-title" data-split>About</h2>
+          <span class="section__line" aria-hidden="true"></span>
+        </header>
+        <div class="about">
+          <div class="about__text" data-about></div>
+          <div class="terminal" data-reveal data-terminal aria-label="About me, terminal style">
+            <div class="terminal__bar"><span></span><span></span><span></span><em class="mono">ovi@diu: ~</em></div>
+            <pre class="terminal__body mono" data-terminal-body></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section__head">
+          <span class="section__num">02</span>
+          <h2 class="section__title" id="skills-title" data-split>Skills &amp; Toolkit</h2>
+          <span class="section__line" aria-hidden="true"></span>
+        </header>
+      </div>
+      <div class="marquee" data-marquee aria-hidden="true"></div>
+      <div class="container">
+        <div class="skill-grid" data-skills data-spotlight-group></div>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <header class="section__head">
+          <span class="section__num">03</span>
+          <h2 class="section__title" id="work-title" data-split>Selected Work</h2>
+          <span class="section__line" aria-hidden="true"></span>
+        </header>
+        <div class="projects" data-projects></div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="section" id="education" aria-labelledby="education-title">
+      <div class="container">
+        <header class="section__head">
+          <span class="section__num">04</span>
+          <h2 class="section__title" id="education-title" data-split>Education &amp; Approach</h2>
+          <span class="section__line" aria-hidden="true"></span>
+        </header>
+        <div class="edu">
+          <div class="edu__cards" data-education></div>
+          <div class="principles" data-principles></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="section__head">
+          <span class="section__num">05</span>
+          <h2 class="section__title" id="contact-title" data-split>Contact</h2>
+          <span class="section__line" aria-hidden="true"></span>
+        </header>
+        <div class="contact__body" data-contact></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>&copy; <span data-year></span> <span data-bind="name"></span></p>
+      <p class="footer__time"><span class="pulse" aria-hidden="true"></span><span data-bind="location"></span> · <span data-clock>--:--</span></p>
+      <a class="footer__top" href="#top" data-magnetic="0.4">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <noscript><p class="noscript">This portfolio needs JavaScript to show its content.</p></noscript>
+</body>
+</html>
