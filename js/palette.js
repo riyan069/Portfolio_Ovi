@@ -66,17 +66,34 @@ export function initPalette() {
 
   const draw = () => {
     const q = input.value.trim().toLowerCase();
-    filtered = actions.filter((a) => `${a.group} ${a.label} ${a.hint || ""}`.toLowerCase().includes(q));
+    // Rank: label starts with the query, then a word in the label does, then
+    // any other match (group or hint included).
+    const rank = (a) => {
+      const label = a.label.toLowerCase();
+      if (!q) return 0;
+      if (label.startsWith(q)) return 0;
+      if (label.split(/[^a-z0-9+#.]+/).some((w) => w.startsWith(q))) return 1;
+      if (label.includes(q)) return 2;
+      return `${a.group} ${a.hint || ""}`.toLowerCase().includes(q) ? 3 : -1;
+    };
+    filtered = actions
+      .map((a, i) => ({ a, i, r: rank(a) }))
+      .filter((x) => x.r >= 0)
+      .sort((x, y) => x.r - y.r || x.i - y.i)
+      .map((x) => x.a);
     index = Math.min(index, Math.max(0, filtered.length - 1));
     if (!filtered.length) {
       list.innerHTML = `<li class="palette__empty">No results for “${esc(input.value)}”</li>`;
       input.removeAttribute("aria-activedescendant");
       return;
     }
+    // While searching, results are ranked, so show them under one heading.
+    const searching = Boolean(input.value.trim());
     let group = "";
     list.innerHTML = filtered
       .map((a, i) => {
-        const head = a.group !== group ? `<li class="palette__group" role="presentation">${esc((group = a.group))}</li>` : "";
+        const name = searching ? "Results" : a.group;
+        const head = name !== group ? `<li class="palette__group" role="presentation">${esc((group = name))}</li>` : "";
         return `${head}<li class="palette__item${i === index ? " is-active" : ""}" id="pal-${i}" role="option" aria-selected="${i === index}" data-i="${i}">
           <span class="palette__icon">${a.icon}</span>
           <span class="palette__label">${esc(a.label)}</span>
