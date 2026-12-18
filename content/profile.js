@@ -46,7 +46,7 @@ export const profile = {
     { cmd: "echo $STATUS", out: "open to internships & junior roles" },
   ],
 
-  email: "ovi@example.com", // TODO: Ovi's real email
+  email: "ovi242-15-186@diu.edu.bd",
   resume: "", // TODO: e.g. "assets/Ovi_Resume.pdf" (empty hides the button)
 
   socials: [
